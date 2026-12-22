@@ -18,12 +18,6 @@ function createFixedRng(seed: number): () => number {
   }
 }
 
-function getOptionForPrompt(prompt: string, answerText: string) {
-  const heading = screen.getByText(prompt)
-  const card = heading.closest('[class*="group"]') ?? heading.parentElement!.parentElement!.parentElement!
-  return within(card as HTMLElement).getByRole('radio', { name: answerText })
-}
-
 describe('TestStage', () => {
   it('shows instant retry on 5/6 without unlocking Day N+1, then passes on 6/6', async () => {
     const user = userEvent.setup()
@@ -70,11 +64,16 @@ describe('TestStage', () => {
 
       if (!wrongUsed) {
         wrongUsed = true
-        await user.click(getOptionForPrompt(matchingItem.prompt, wrongText))
+        await user.click(within(group).getByRole('radio', { name: wrongText }))
       } else {
-        await user.click(getOptionForPrompt(matchingItem.prompt, correctText))
+        await user.click(within(group).getByRole('radio', { name: correctText }))
       }
     }
+
+    // Prompts containing blanks render selected options inline
+    expect(
+      document.querySelectorAll('[data-blank-filled="true"]').length,
+    ).toBeGreaterThan(0)
 
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
 

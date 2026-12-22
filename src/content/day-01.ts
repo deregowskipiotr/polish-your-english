@@ -3,145 +3,145 @@ import type { DayContent } from '@/domain'
 export const day01: DayContent = {
   dayId: 1,
   dayType: 'standard',
-  title: 'State a Clear Position Without Hedging',
+  title: 'The Neighbour Who Drums at Midnight',
   modalityLabel: 'Speaking + Email · ~20 min',
   prompt:
-    'Your team wants to add two new features right before launch. Explain why you recommend holding them for the next release and propose a clear next step.',
+    'Your new neighbour practises the drums late at night, and you have to get up early. Explain the problem in a friendly way, ask them to change what they do and suggest a solution that works for both of you.',
   wordTarget: 80,
-  grammarTitle: 'Replacing weak hedges with calibrated stance verbs',
+  grammarTitle: 'Making polite requests that are still clear',
   grammarNote:
-    'B1/B2 speakers often soften strong points with "maybe we should" or "I think it is kind of risky." At C1, keep politeness through calibrated framing ("I would hold off on...", "My concern is that...") instead of burying your conclusion.',
+    'Direct orders such as "Stop playing at night" can sound rude, but too many words like "maybe" and "possibly" hide what you want. Use "Could you...?", "Would you mind + -ing?" or "I was wondering if you could...". To ask someone not to do something, say "Would you mind not playing after ten?" A more advanced option is "I\'d rather you didn\'t play after ten" (past form, present or future meaning).',
   tryIt: [
     {
       id: 'd1-try-1',
-      prompt: 'Choose the sharpest, most professional recommendation:',
+      prompt: 'Choose the request that is both polite and clear:',
       options: [
-        'Maybe we could possibly wait on those features.',
-        'I would hold off on those features until after launch.',
-        'I think those features are kind of not ready.',
+        'You have to stop playing your drums now.',
+        'Could you maybe think about possibly drumming a bit less?',
+        'Would you mind not playing after ten?',
       ],
-      correctIndex: 1,
+      correctIndex: 2,
       rationale:
-        '"I would hold off on..." states a decisive recommendation while remaining diplomatic.',
+        '"Would you mind not + -ing" is polite and says exactly what you want.',
     },
     {
       id: 'd1-try-2',
-      prompt: 'Which opener directly frames the main risk before details?',
+      prompt: 'Which sentence explains your problem without blaming anyone?',
       options: [
-        'My main concern is that extra scope could slip the launch date.',
-        'Just to say something quickly about maybe the schedule.',
-        'There are some things that are maybe a problem.',
+        'You are always so loud and you never think about others.',
+        'The thing is, I have to get up at six.',
+        'I am not sure, but there might be some sort of sound.',
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       rationale:
-        '"My main concern is that..." foregrounds the risk cleanly without hedging.',
+        '"The thing is..." introduces your reason calmly, and the fact speaks for itself.',
     },
   ],
   phrases: [
-    'I would hold off on',
-    'My main concern is that',
-    'at this stage',
-    'protect the launch window',
-    'revisit this once we ship',
-    'to keep the scope tight',
+    'Would you mind',
+    'I was wondering if you could',
+    'The thing is',
+    'keep the noise down',
+    'appreciate it if',
+    'works for both of us',
   ],
   selfChecks: [
-    'Stated my recommendation in the first two sentences.',
-    'Explained one concrete risk without using "maybe" or "kind of".',
-    'Closed with a clear next step and timeline.',
+    'Explained the problem without insulting or blaming my neighbour.',
+    'Made one clear, polite request.',
+    'Suggested a solution that works for both of us.',
   ],
   testBank: [
     {
       id: 'd1-t1',
-      prompt: 'Which sentence expresses a firm but polite delay?',
-      options: [
-        'I would hold off on the redesign until Q2.',
-        'I guess we should not maybe do the redesign.',
-        'We stop the redesign because no.',
-      ],
-      correctIndex: 0,
+      prompt: 'Complete the request: "Would you mind ______ after ten?"',
+      options: ['to not play', 'not playing', 'don\'t play'],
+      correctIndex: 1,
       rationale:
-        '"Hold off on" is natural, decisive C1 phrasing for intentionally postponing work.',
+        'After "Would you mind" we use the -ing form. The negative is "not + -ing".',
     },
     {
       id: 'd1-t2',
-      prompt: 'Complete the sentence: "We need to freeze new tickets ______."',
-      options: ['at this stage', 'on this stage', 'for this timing'],
-      correctIndex: 0,
+      prompt:
+        'Complete the sentence: "I was wondering if you ______ practise a bit earlier."',
+      options: ['can to', 'will can', 'could'],
+      correctIndex: 2,
       rationale:
-        'The fixed collocation is "at this stage" (not "on" or "for this timing").',
+        '"I was wondering if you could..." is a polite, indirect request.',
     },
     {
       id: 'd1-t3',
-      prompt: 'Which option best communicates guarding a release deadline?',
-      options: [
-        'protect the launch window',
-        'save the opening door',
-        'keep safe the starting moment',
-      ],
-      correctIndex: 0,
-      rationale:
-        '"Protect the launch window" is idiomatic executive English for defending a release date.',
+      prompt: 'Complete the phrase: "Could you keep the noise ______, please?"',
+      options: ['under', 'down', 'off'],
+      correctIndex: 1,
+      rationale: '"Keep the noise down" means to be quieter.',
     },
     {
       id: 'd1-t4',
       prompt:
-        'Replace the hedged line: "I think maybe the risk is we miss testing."',
-      options: [
-        'My main concern is that we will cut testing short.',
-        'I feel like maybe testing could be a bit less.',
-        'Possibly the problem is somewhat testing.',
-      ],
-      correctIndex: 0,
+        'Complete the sentence: "I would really appreciate ______ if you could finish by ten."',
+      options: ['that', 'this', 'it'],
+      correctIndex: 2,
       rationale:
-        '"My main concern is that..." states the exact consequence cleanly and directly.',
+        'The fixed pattern is "I would appreciate it if...". Do not leave out "it".',
     },
     {
       id: 'd1-t5',
-      prompt: 'Which phrase naturally defers a debate until after release?',
+      prompt: 'Which request is the most polite and still clear?',
       options: [
-        'revisit this once we ship',
-        'go back to this after shipping day happens',
-        'look again this when we sent',
+        'Stop playing the drums at night, please.',
+        'Perhaps the drums could be a little different sometimes.',
+        'Could you finish playing by ten, please?',
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       rationale:
-        '"Revisit this once we ship" is concise and pairs a strong verb with a clear milestone.',
+        '"Could you...?" is polite, and "by ten" makes the request precise. The first is an order and the second is too vague.',
     },
     {
       id: 'd1-t6',
-      prompt: 'Pick the correct preposition: "hold off ___ adding extra scope."',
-      options: ['on', 'at', 'to'],
-      correctIndex: 0,
+      prompt:
+        'Complete the sentence: "He didn\'t stop ______ until two in the morning."',
+      options: ['to play', 'playing', 'play'],
+      correctIndex: 1,
       rationale:
-        'The phrasal verb is always "hold off on + noun/gerund".',
+        '"Stop + -ing" means to finish an activity. "Stop to play" means to pause in order to play.',
     },
     {
       id: 'd1-t7',
-      prompt: 'Which phrase explains why you declined optional requests?',
-      options: [
-        'to keep the scope tight',
-        'to make the border small',
-        'for holding the range closed',
-      ],
-      correctIndex: 0,
+      prompt: 'Complete the sentence: "The thing is, I have to ______ at six."',
+      options: ['stand up', 'raise', 'get up'],
+      correctIndex: 2,
       rationale:
-        '"Keep the scope tight" is the standard idiomatic collocation in project discussions.',
+        '"Get up" means to leave your bed. "Stand up" means to rise to your feet.',
     },
     {
       id: 'd1-t8',
-      prompt:
-        'Which structure balances firmness and diplomacy in a stakeholder email?',
+      prompt: 'Which sentence suggests a compromise?',
       options: [
-        'Lead with the recommendation, name the trade-off, then propose when to revisit.',
-        'Apologize twice, list every detail, and avoid making a decision.',
-        'Soften every sentence with "maybe" and "just" so no one disagrees.',
+        'I can hear every single beat through the wall.',
+        'Could we agree on a time that works for both of us?',
+        'I need to get up very early for work.',
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       rationale:
-        'Decision-first framing with a clear trade-off and follow-up reads as confident and respectful.',
+        'A compromise invites both people to agree. The other sentences only describe the problem.',
+    },
+    {
+      id: 'd1-t9',
+      prompt:
+        'Complete the sentence: "I don\'t mind you playing, ______ not so late."',
+      options: ['despite', 'unless', 'but'],
+      correctIndex: 2,
+      rationale: '"But" adds the limit to what you accept.',
+    },
+    {
+      id: 'd1-t10',
+      prompt: 'Complete the sentence: "I\'d rather you ______ play after ten."',
+      options: ['don\'t', 'didn\'t', 'won\'t'],
+      correctIndex: 1,
+      rationale:
+        'After "I\'d rather you..." we use a past form, even when we mean now or the future.',
     },
   ],
   recapSummary:
-    'Strong positions do not sound blunt when framed through calibrated verbs and concrete trade-offs. You swapped vague hedges for direct recommendation markers and anchored the next step to a real milestone.',
+    'A good request is friendly and clear at the same time. You explained your reason, asked politely with "Would you mind" or "I was wondering if you could", and offered a solution for both sides.',
 }
