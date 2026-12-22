@@ -1,0 +1,7 @@
+export { CompareStage, type CompareStageProps } from './CompareStage'
+export { RecapStage, type RecapStageProps } from './RecapStage'
+export { StageActionBar, type StageActionBarProps } from './StageActionBar'
+export { Take1Stage, type Take1StageProps } from './Take1Stage'
+export { Take2Stage, type Take2StageProps } from './Take2Stage'
+export { TestStage, type TestStageProps } from './TestStage'
+export { ToolkitStage, type ToolkitStageProps } from './ToolkitStage'
