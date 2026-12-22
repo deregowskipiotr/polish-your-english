@@ -164,6 +164,14 @@
   opacity: 1;
 }
 
+@media (max-width: 767px) {
+  .surface-smoked,
+  .surface-smoked-copper {
+    -webkit-backdrop-filter: blur(8px) saturate(115%);
+    backdrop-filter: blur(8px) saturate(115%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-smoked-sheen {
     display: none;

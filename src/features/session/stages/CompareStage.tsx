@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { AudioPlayerBar } from '@/components/studio'
+import { AudioPlayerBar, type AudioPlayerHandle } from '@/components/studio'
 import {
   countWords,
   getMatchedPinnedPhrases,
@@ -46,6 +46,8 @@ export function CompareStage({
   const [activePlayer, setActivePlayer] = useState<'take1' | 'take2' | null>(
     null,
   )
+  const take1PlayerRef = useRef<AudioPlayerHandle | null>(null)
+  const take2PlayerRef = useRef<AudioPlayerHandle | null>(null)
 
   const resolvedBaseline = baselineText ?? draft.take1Text
   const segments = matchPinnedPhrases(draft.take2Text, draft.pinnedPhrases)
@@ -61,14 +63,16 @@ export function CompareStage({
       const target = event.target as HTMLElement | null
       if (target) {
         const tag = target.tagName.toLowerCase()
+        const role = target.getAttribute('role')
         if (
           tag === 'input' ||
           tag === 'textarea' ||
           tag === 'select' ||
           tag === 'button' ||
           target.isContentEditable ||
-          target.getAttribute('role') === 'checkbox' ||
-          target.getAttribute('role') === 'slider'
+          role === 'checkbox' ||
+          role === 'slider' ||
+          role === 'radio'
         ) {
           return
         }
@@ -76,10 +80,14 @@ export function CompareStage({
       if (!take1Recording && !take2Recording) return
       event.preventDefault()
 
-      if (activePlayer) {
-        setActivePlayer(null)
+      if (activePlayer === 'take1') {
+        take1PlayerRef.current?.pause()
+      } else if (activePlayer === 'take2') {
+        take2PlayerRef.current?.pause()
+      } else if (take2Recording) {
+        take2PlayerRef.current?.play()
       } else {
-        setActivePlayer(take2Recording ? 'take2' : 'take1')
+        take1PlayerRef.current?.play()
       }
     }
 
@@ -130,6 +138,7 @@ export function CompareStage({
           <CardContent className="flex flex-col gap-4 pb-6">
             {take1Recording && (
               <AudioPlayerBar
+                playerRef={take1PlayerRef}
                 testId="player-take1"
                 blob={take1Recording.blob}
                 durationSec={take1Recording.durationSec}
@@ -165,6 +174,7 @@ export function CompareStage({
           <CardContent className="flex flex-col gap-4 pb-6">
             {take2Recording && (
               <AudioPlayerBar
+                playerRef={take2PlayerRef}
                 testId="player-take2"
                 blob={take2Recording.blob}
                 durationSec={take2Recording.durationSec}

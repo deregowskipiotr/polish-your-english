@@ -1,6 +1,7 @@
 export {
   AudioPlayerBar,
   type AudioPlayerBarProps,
+  type AudioPlayerHandle,
 } from './AudioPlayerBar'
 export { formatDuration } from './formatDuration'
 export { PhraseChip, type PhraseChipProps } from './PhraseChip'

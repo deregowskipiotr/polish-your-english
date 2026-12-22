@@ -210,22 +210,33 @@ export function TestStage({
                         onClick={() => selectAnswer(qIndex, optIndex)}
                         onKeyDown={(event) => {
                           if (submitted) return
+                          let nextIndex: number | null = null
                           if (
                             event.key === 'ArrowDown' ||
                             event.key === 'ArrowRight'
                           ) {
                             event.preventDefault()
-                            const next = (optIndex + 1) % question.options.length
-                            selectAnswer(qIndex, next)
+                            nextIndex = (optIndex + 1) % question.options.length
                           } else if (
                             event.key === 'ArrowUp' ||
                             event.key === 'ArrowLeft'
                           ) {
                             event.preventDefault()
-                            const next =
+                            nextIndex =
                               (optIndex - 1 + question.options.length) %
                               question.options.length
-                            selectAnswer(qIndex, next)
+                          }
+
+                          if (nextIndex !== null) {
+                            selectAnswer(qIndex, nextIndex)
+                            const group = event.currentTarget.closest(
+                              '[role="radiogroup"]',
+                            )
+                            const radios =
+                              group?.querySelectorAll<HTMLButtonElement>(
+                                '[role="radio"]',
+                              )
+                            radios?.[nextIndex]?.focus()
                           }
                         }}
                         className={cn(

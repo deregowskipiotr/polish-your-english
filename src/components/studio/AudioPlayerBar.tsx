@@ -1,7 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react'
 import { Pause, Play } from 'lucide-react'
 import { cn } from '@/ui'
 import { formatDuration } from './formatDuration'
+
+export interface AudioPlayerHandle {
+  play: () => void
+  pause: () => void
+  toggle: () => void
+}
 
 export interface AudioPlayerBarProps {
   blob: Blob
@@ -12,6 +24,7 @@ export interface AudioPlayerBarProps {
   onPause?: () => void
   className?: string
   testId?: string
+  playerRef?: RefObject<AudioPlayerHandle | null>
 }
 
 export function AudioPlayerBar({
@@ -23,6 +36,7 @@ export function AudioPlayerBar({
   onPause,
   className,
   testId,
+  playerRef,
 }: AudioPlayerBarProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [playback, setPlayback] = useState<{ blob: Blob; playing: boolean }>({
@@ -85,21 +99,9 @@ export function AudioPlayerBar({
       ? Math.min(1, Math.max(0, currentTime / effectiveDuration))
       : 0
 
-  const togglePlay = async () => {
+  const startPlayback = async () => {
     const audio = audioRef.current
     if (!audio) return
-
-    if (isPlaying) {
-      try {
-        audio.pause()
-      } catch {
-        // Ignore unimplemented pause() in minimal DOM environments.
-      }
-      setPlayback({ blob, playing: false })
-      onPause?.()
-      return
-    }
-
     onPlayStart?.()
     try {
       await audio.play()
@@ -108,6 +110,38 @@ export function AudioPlayerBar({
       setPlayback({ blob, playing: false })
     }
   }
+
+  const pausePlayback = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    try {
+      audio.pause()
+    } catch {
+      // Ignore unimplemented pause() in minimal DOM environments.
+    }
+    setPlayback({ blob, playing: false })
+    onPause?.()
+  }
+
+  const togglePlay = () => {
+    if (isPlaying) {
+      pausePlayback()
+      return
+    }
+    void startPlayback()
+  }
+
+  useImperativeHandle(playerRef, () => ({
+    play: () => {
+      void startPlayback()
+    },
+    pause: () => {
+      pausePlayback()
+    },
+    toggle: () => {
+      togglePlay()
+    },
+  }))
 
   const seekTo = (nextTime: number) => {
     const audio = audioRef.current
@@ -152,9 +186,7 @@ export function AudioPlayerBar({
 
       <button
         type="button"
-        onClick={() => {
-          void togglePlay()
-        }}
+        onClick={togglePlay}
         aria-label={isPlaying ? `Pause ${label}` : `Play ${label}`}
         aria-pressed={isPlaying}
         className={cn(
@@ -190,7 +222,8 @@ export function AudioPlayerBar({
           onClick={(event) => {
             if (effectiveDuration <= 0) return
             const rect = event.currentTarget.getBoundingClientRect()
-            const ratio = rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0
+            const ratio =
+              rect.width > 0 ? (event.clientX - rect.left) / rect.width : 0
             seekTo(ratio * effectiveDuration)
           }}
           onKeyDown={(event) => {
