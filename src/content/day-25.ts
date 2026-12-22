@@ -104,14 +104,14 @@ export const day25: DayContent = {
     },
     {
       id: 'd25-t6',
-      prompt: 'One day I want to settle ___.',
+      prompt: 'Rarely ___ a flat that feels quiet this close to the centre.',
       options: [
-        'up',
-        'off',
-        'down',
+        'you find',
+        'do you find',
+        'you do find',
       ],
-      correctIndex: 2,
-      rationale: 'Live a stable life.',
+      correctIndex: 1,
+      rationale: 'Fronted negative adverb "rarely" triggers subject-auxiliary inversion.',
     },
     {
       id: 'd25-t7',

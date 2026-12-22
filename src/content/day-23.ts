@@ -93,14 +93,14 @@ export const day23: DayContent = {
     },
     {
       id: 'd23-t5',
-      prompt: 'I learned that the ___ way.',
+      prompt: 'Had I listened back then, I ___ so stressed today.',
       options: [
-        'difficult of',
-        'heavy',
-        'hard',
+        'hadn\'t been',
+        'wouldn\'t be',
+        'won\'t be',
       ],
-      correctIndex: 2,
-      rationale: 'Through bad experience.',
+      correctIndex: 1,
+      rationale: 'Inverted mixed conditional: "Had I..." paired with present result "wouldn\'t be".',
     },
     {
       id: 'd23-t6',
