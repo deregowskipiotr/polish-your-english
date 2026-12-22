@@ -1,18 +1,18 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { day01 } from '@/content/day-01'
-import { day02 } from '@/content/day-02'
+import { DAYS_CONTENT, getDayContent } from '@/content'
+import { ArchiveDayView } from '@/features/archive'
+import { BackupMenu } from '@/features/backup'
 import { JourneyView } from '@/features/journey'
 import { SessionView } from '@/features/session'
 import { useHashRoute } from '@/hooks/useHashRoute'
 import { useAppStore } from '@/state/appStore'
 
-const SEED_DAYS = [day01, day02]
-
 const App = () => {
   const progress = useAppStore((state) => state.progress)
   const isHydrated = useAppStore((state) => state.isHydrated)
   const hydrate = useAppStore((state) => state.hydrate)
+  const refresh = useAppStore((state) => state.refresh)
 
   useEffect(() => {
     void hydrate()
@@ -23,15 +23,15 @@ const App = () => {
   if (!isHydrated) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-muted">
-        Loading Second Take…
+        Loading Polish your English…
       </div>
     )
   }
 
   const activeDayContent =
-    route.name === 'day'
-      ? SEED_DAYS.find((day) => day.dayId === route.dayId)
-      : undefined
+    route.name === 'day' ? getDayContent(route.dayId) : undefined
+  const archiveDayContent =
+    route.name === 'archive' ? getDayContent(route.dayId) : undefined
 
   return (
     <MotionConfig reducedMotion="user">
@@ -46,13 +46,30 @@ const App = () => {
           }
           onStartDay={(dayId, stage) => navigate({ name: 'day', dayId, stage })}
         />
+      ) : route.name === 'archive' && archiveDayContent ? (
+        <ArchiveDayView
+          dayId={route.dayId}
+          tab={route.tab}
+          content={archiveDayContent}
+          onChangeTab={(tab) =>
+            navigate({ name: 'archive', dayId: route.dayId, tab })
+          }
+          onBackToJourney={() => navigate({ name: 'journey' })}
+        />
       ) : (
         <JourneyView
-          days={SEED_DAYS}
+          days={DAYS_CONTENT}
           progress={progress}
           onStartDay={(dayId, stage) => navigate({ name: 'day', dayId, stage })}
           onOpenArchive={(dayId) =>
             navigate({ name: 'archive', dayId, tab: 'compare' })
+          }
+          backupSlot={
+            <BackupMenu
+              onProgressRestored={() => {
+                void refresh()
+              }}
+            />
           }
         />
       )}

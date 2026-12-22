@@ -57,7 +57,7 @@ export function JourneyView({
       <header className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
         <div className="flex items-baseline gap-3">
           <span className="font-primary text-lg font-light tracking-normal text-text">
-            Second Take
+            Polish your English
           </span>
           <span className="hidden text-xs tracking-wider uppercase text-muted sm:inline">
             30-Day Studio
