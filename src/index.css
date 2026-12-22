@@ -168,4 +168,19 @@
   .btn-smoked-sheen {
     display: none;
   }
+
+  .record-halo {
+    transform: scale(1) !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Audio studio mic-level halo driven solely by --mic-level CSS variable */
+.record-halo {
+  --mic-level: 0;
+  transform: scale(calc(1 + var(--mic-level) * 0.28));
+  opacity: calc(var(--mic-level) * 0.65);
+  box-shadow: 0 0 0 1px rgba(231, 149, 31, 0.55), 0 0 28px 2px rgba(231, 149, 31, 0.28);
+  transition: opacity 90ms linear;
+  will-change: transform, opacity;
 }
