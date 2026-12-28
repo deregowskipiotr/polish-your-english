@@ -17,7 +17,7 @@ export const SESSION_STAGES = [
 
 export type SessionStage = (typeof SESSION_STAGES)[number]
 
-export const ARCHIVE_TABS = ['compare', 'toolkit', 'recap'] as const
+export const ARCHIVE_TABS = ['compare', 'toolkit', 'test', 'recap'] as const
 
 export type ArchiveTab = (typeof ARCHIVE_TABS)[number]
 

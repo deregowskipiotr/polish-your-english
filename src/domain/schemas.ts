@@ -109,12 +109,20 @@ export const DayContentSchema = z
 
 export type DayContent = z.infer<typeof DayContentSchema>
 
+export const TestAttemptResponseSchema = z.object({
+  questionId: z.string().min(1),
+  selectedOption: z.string().min(1),
+  correct: z.boolean(),
+})
+export type TestAttemptResponse = z.infer<typeof TestAttemptResponseSchema>
+
 export const TestAttemptSchema = z.object({
   attemptNumber: z.number().int().positive(),
   score: z.number().int().min(0),
   total: z.number().int().positive(),
   passed: z.boolean(),
   missedIds: z.array(z.string().min(1)),
+  responses: z.array(TestAttemptResponseSchema).optional(),
   completedAt: z.iso.datetime(),
 })
 export type TestAttempt = z.infer<typeof TestAttemptSchema>

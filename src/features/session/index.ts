@@ -9,4 +9,5 @@ export {
   Take2Stage,
   TestStage,
   ToolkitStage,
+  renderPromptWithBlanks,
 } from './stages'

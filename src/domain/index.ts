@@ -14,6 +14,7 @@ export {
   SELF_CHECK_COUNT,
   TOTAL_DAYS,
   TRY_IT_COUNT,
+  TestAttemptResponseSchema,
   TestAttemptSchema,
   createEmptyDayProgress,
   type BackupManifest,
@@ -24,6 +25,7 @@ export {
   type DayUnlockState,
   type ProgressStatus,
   type TestAttempt,
+  type TestAttemptResponse,
   type TestItem,
   type TryItItem,
 } from './schemas'

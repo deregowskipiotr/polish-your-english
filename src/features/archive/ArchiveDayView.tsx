@@ -14,6 +14,7 @@ import {
 import { CompareStage, RecapStage } from '@/features/session'
 import type { RecordedAudio } from '@/hooks/useAudioRecorder'
 import { ARCHIVE_TABS, type ArchiveTab } from '@/hooks/useHashRoute'
+import { ArchiveTestReview } from './ArchiveTestReview'
 import {
   Badge,
   Button,
@@ -37,6 +38,7 @@ export interface ArchiveDayViewProps {
 const TAB_LABELS: Record<ArchiveTab, string> = {
   compare: 'Compare',
   toolkit: 'Toolkit',
+  test: 'Test',
   recap: 'Recap',
 }
 
@@ -233,6 +235,13 @@ export function ArchiveDayView({
                   </CardContent>
                 </Card>
               </div>
+            )}
+
+            {tab === 'test' && (
+              <ArchiveTestReview
+                content={content}
+                attempts={record.testAttempts}
+              />
             )}
 
             {tab === 'recap' && (
