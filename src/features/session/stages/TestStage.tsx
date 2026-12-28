@@ -99,6 +99,7 @@ export function TestStage({
     const nextAttempts = [...draft.testAttempts, attempt]
 
     setResult(grade)
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
 
     if (grade.passed) {
       setIsSubmitting(true)
@@ -117,6 +118,7 @@ export function TestStage({
     setQuestions(drawTestSet(content.testBank, missedIds, rng))
     setAnswers(Array.from({ length: TEST_SET_SIZE }, () => null))
     setResult(null)
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }
 
   const feedbackHeading = result

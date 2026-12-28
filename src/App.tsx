@@ -20,6 +20,17 @@ const App = () => {
 
   const { route, navigate } = useHashRoute(progress, isHydrated)
 
+  const routeKey =
+    route.name === 'journey'
+      ? 'journey'
+      : route.name === 'day'
+        ? `day-${route.dayId}-${route.stage}`
+        : `archive-${route.dayId}-${route.tab}`
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [routeKey])
+
   if (!isHydrated) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-muted">

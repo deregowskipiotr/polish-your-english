@@ -13,6 +13,13 @@ if (typeof HTMLMediaElement !== 'undefined') {
   })
 }
 
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'scrollTo', {
+    configurable: true,
+    value: () => undefined,
+  })
+}
+
 afterEach(() => {
   cleanup()
 })

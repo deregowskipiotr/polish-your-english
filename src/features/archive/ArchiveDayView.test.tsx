@@ -102,7 +102,7 @@ describe('ArchiveDayView', () => {
     expect(screen.getAllByText('Wrong')).toHaveLength(4)
     expect(screen.getAllByText('Correct')).toHaveLength(6)
     expect(
-      screen.getByText(/Exact picked choices were not stored/i),
+      screen.getByText('Your score and correct answers are shown below for review.'),
     ).toBeInTheDocument()
   })
 })

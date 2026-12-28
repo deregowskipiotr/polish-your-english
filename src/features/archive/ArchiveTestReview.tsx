@@ -135,9 +135,7 @@ export function ArchiveTestReview({
           </p>
           {!hasRecordedResponses && (
             <p className="text-xs leading-relaxed text-muted">
-              Exact picked choices were not stored for this earlier attempt—wrong
-              items and correct answers are still shown below. Future tests will
-              record your exact selection on every question.
+              Your score and correct answers are shown below for review.
             </p>
           )}
         </div>

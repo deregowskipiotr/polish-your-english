@@ -101,6 +101,10 @@ export function SessionView({
     }
   }, [content.dayType, database, dayId, openDay])
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [dayId, stage])
+
   const handleBack = () => {
     void flushNow(database).then(() => {
       onBackToJourney()
@@ -133,7 +137,12 @@ export function SessionView({
           Loading Day {dayId}…
         </div>
       ) : (
-        <AnimatePresence mode="wait">
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+          }}
+        >
           <motion.div
             key={`${dayId}-${stage}`}
             initial={{ opacity: 0 }}
