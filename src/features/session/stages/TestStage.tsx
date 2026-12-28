@@ -211,12 +211,11 @@ export function TestStage({
                         Correct
                       </Badge>
                     ) : (
-                      <Badge className="shrink-0 border-muted/65 bg-smoke-elevated text-muted hover:border-muted/65 hover:bg-smoke-elevated hover:text-muted">
-                        <X
-                          aria-hidden="true"
-                          className="size-3 shrink-0 stroke-[2.25]"
-                        />
-                        <span>Wrong</span>
+                      <Badge
+                        icon={<X />}
+                        className="shrink-0 border-muted/65 bg-smoke-elevated text-muted hover:border-muted/65 hover:bg-smoke-elevated hover:text-muted [&>span:first-child]:text-muted"
+                      >
+                        Wrong
                       </Badge>
                     ))}
                 </div>
@@ -286,7 +285,7 @@ export function TestStage({
                           submitted &&
                             isSelected &&
                             !isCorrectOption &&
-                            'border-muted/70 bg-smoke-elevated text-muted',
+                            'border-text/25 bg-smoke-elevated text-text/85',
                           submitted &&
                             !isSelected &&
                             !isCorrectOption &&
@@ -294,18 +293,36 @@ export function TestStage({
                           submitted && 'cursor-default',
                         )}
                       >
-                        <span>{option}</span>
+                        <span>
+                          {option}
+                          {submitted && isSelected && !isCorrectOption && (
+                            <span className="ml-2 text-xs text-muted">
+                              (your answer)
+                            </span>
+                          )}
+                          {submitted && isSelected && isCorrectOption && (
+                            <span className="ml-2 text-xs text-accent">
+                              (your answer)
+                            </span>
+                          )}
+                        </span>
                         {submitted && isCorrectOption && (
-                          <Check
-                            aria-hidden="true"
-                            className="size-4 shrink-0 text-accent stroke-[2.25]"
-                          />
+                          <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-accent">
+                            <span>correct answer</span>
+                            <Check
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-accent stroke-[2.25]"
+                            />
+                          </span>
                         )}
                         {submitted && isSelected && !isCorrectOption && (
-                          <X
-                            aria-hidden="true"
-                            className="size-4 shrink-0 text-muted stroke-[2.25]"
-                          />
+                          <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted">
+                            <span>wrong answer</span>
+                            <X
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-muted stroke-[2.25]"
+                            />
+                          </span>
                         )}
                       </button>
                     )

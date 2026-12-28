@@ -186,12 +186,11 @@ export function ArchiveTestReview({
                       Correct
                     </Badge>
                   ) : (
-                    <Badge className="shrink-0 border-muted/65 bg-smoke-elevated text-muted hover:border-muted/65 hover:bg-smoke-elevated hover:text-muted">
-                      <X
-                        aria-hidden="true"
-                        className="size-3 shrink-0 stroke-[2.25]"
-                      />
-                      <span>Wrong</span>
+                    <Badge
+                      icon={<X />}
+                      className="shrink-0 border-muted/65 bg-smoke-elevated text-muted hover:border-muted/65 hover:bg-smoke-elevated hover:text-muted [&>span:first-child]:text-muted"
+                    >
+                      Wrong
                     </Badge>
                   )}
                 </div>
@@ -215,7 +214,7 @@ export function ArchiveTestReview({
                             'border-border-copper bg-match-wash text-text',
                           isPicked &&
                             !isCorrectOption &&
-                            'border-muted/70 bg-smoke-elevated text-muted',
+                            'border-text/25 bg-smoke-elevated text-text/85',
                           !isPicked &&
                             !isCorrectOption &&
                             'border-border-hairline bg-smoke/40 text-muted',
@@ -235,16 +234,22 @@ export function ArchiveTestReview({
                           )}
                         </span>
                         {isCorrectOption && (
-                          <Check
-                            aria-hidden="true"
-                            className="size-4 shrink-0 text-accent stroke-[2.25]"
-                          />
+                          <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-accent">
+                            <span>correct answer</span>
+                            <Check
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-accent stroke-[2.25]"
+                            />
+                          </span>
                         )}
                         {isPicked && !isCorrectOption && (
-                          <X
-                            aria-hidden="true"
-                            className="size-4 shrink-0 text-muted stroke-[2.25]"
-                          />
+                          <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-muted">
+                            <span>wrong answer</span>
+                            <X
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-muted stroke-[2.25]"
+                            />
+                          </span>
                         )}
                       </li>
                     )
