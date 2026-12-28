@@ -45,6 +45,10 @@ export function RecapStage({
     draft.pinnedPhrases,
   ).length
   const attemptsCount = draft.testAttempts.length
+  const latestPassedAttempt = [...draft.testAttempts]
+    .reverse()
+    .find((attempt) => attempt.passed)
+  const scoredAttempt = latestPassedAttempt ?? draft.testAttempts.at(-1)
   const hasNextDay = content.dayId < TOTAL_DAYS && Boolean(onStartNextDay)
 
   const handleBlur = () => {
@@ -81,7 +85,7 @@ export function RecapStage({
         </CardHeader>
       </Card>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-md border border-border-hairline bg-smoke/75 px-4 py-3">
           <p className="text-xs font-medium tracking-wider uppercase text-muted">
             Take 1
@@ -106,7 +110,25 @@ export function RecapStage({
             {matchedCount} / {draft.pinnedPhrases.length}
           </p>
         </div>
-        <div className="rounded-md border border-border-hairline bg-smoke/75 px-4 py-3">
+        <div
+          data-testid="recap-test-score"
+          className="rounded-md border border-border-hairline bg-smoke/75 px-4 py-3"
+        >
+          <p className="text-xs font-medium tracking-wider uppercase text-muted">
+            Test score
+          </p>
+          <p className="tabular mt-1 text-xl font-light text-text">
+            {scoredAttempt ? (
+              <>
+                {scoredAttempt.score} / {scoredAttempt.total}{' '}
+                <span className="text-xs text-muted">correct</span>
+              </>
+            ) : (
+              <span className="text-sm text-muted">—</span>
+            )}
+          </p>
+        </div>
+        <div className="col-span-2 rounded-md border border-border-hairline bg-smoke/75 px-4 py-3 sm:col-span-1">
           <p className="text-xs font-medium tracking-wider uppercase text-muted">
             Attempts
           </p>

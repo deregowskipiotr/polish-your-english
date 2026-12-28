@@ -106,10 +106,16 @@ describe('TestStage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
 
+    // Score and wrong answers stay visible on screen before moving to Recap
+    expect(screen.getByText('7 of 10. Day passed.')).toBeInTheDocument()
+    expect(screen.getAllByText('Wrong')).toHaveLength(3)
     expect(onPassDay).toHaveBeenCalledTimes(1)
     expect(onPassDay.mock.calls[0][0]).toHaveLength(2)
     expect(onPassDay.mock.calls[0][0][1].score).toBe(7)
     expect(onPassDay.mock.calls[0][0][1].passed).toBe(true)
+    expect(onContinueToRecap).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: 'Go to Recap' }))
     expect(onContinueToRecap).toHaveBeenCalledTimes(1)
   })
 })

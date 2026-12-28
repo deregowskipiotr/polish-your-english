@@ -159,7 +159,6 @@ export function TestStage({
       setIsSubmitting(true)
       try {
         await onPassDay(nextAttempts)
-        onContinueToRecap()
       } finally {
         setIsSubmitting(false)
       }
@@ -181,6 +180,14 @@ export function TestStage({
       : result.score === PASS_THRESHOLD - 1
         ? `${result.score} of ${result.total}. One more to pass.`
         : `${result.score} of ${result.total}. Reach ${PASS_THRESHOLD} to pass—review the missed items and retry.`
+    : null
+
+  const feedbackDetail = result
+    ? result.missedIds.length === 0
+      ? 'Every answer was correct. Continue to Recap when you are ready.'
+      : result.passed
+        ? `Review the ${result.missedIds.length} wrong ${result.missedIds.length === 1 ? 'answer' : 'answers'} marked below, then continue to Recap.`
+        : `${result.missedIds.length} wrong — marked below with the correct answers and notes.`
     : null
 
   return (
@@ -207,9 +214,14 @@ export function TestStage({
           <div
             role="status"
             aria-live="polite"
-            className="rounded-md border border-border-copper bg-match-wash px-4 py-3 text-sm font-medium text-text"
+            className="flex flex-col gap-1 rounded-md border border-border-copper bg-match-wash px-4 py-3 text-sm text-text"
           >
-            {feedbackHeading}
+            <p className="tabular font-medium">{feedbackHeading}</p>
+            {feedbackDetail && (
+              <p className="text-xs leading-relaxed text-muted">
+                {feedbackDetail}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -247,15 +259,20 @@ export function TestStage({
 
                   {submitted &&
                     (isQuestionCorrect ? (
-                      <Check
-                        aria-label="Correct"
-                        className="mt-0.5 size-4 shrink-0 text-accent stroke-[2.25]"
-                      />
+                      <Badge
+                        icon={<Check />}
+                        className="shrink-0 border-border-copper bg-match-wash text-text hover:border-border-copper hover:bg-match-wash"
+                      >
+                        Correct
+                      </Badge>
                     ) : (
-                      <X
-                        aria-label="Missed"
-                        className="mt-0.5 size-4 shrink-0 text-muted stroke-[2.25]"
-                      />
+                      <Badge className="shrink-0 border-muted/65 bg-smoke-elevated text-muted hover:border-muted/65 hover:bg-smoke-elevated hover:text-muted">
+                        <X
+                          aria-hidden="true"
+                          className="size-3 shrink-0 stroke-[2.25]"
+                        />
+                        <span>Wrong</span>
+                      </Badge>
                     ))}
                 </div>
               </CardHeader>
@@ -393,9 +410,13 @@ export function TestStage({
           <Button
             variant="smoked"
             size="lg"
-            disabled={!allAnswered || isSubmitting}
+            disabled={result?.passed ? isSubmitting : !allAnswered || isSubmitting}
             rightIcon={<ArrowRight />}
             onClick={() => {
+              if (result?.passed) {
+                onContinueToRecap()
+                return
+              }
               void handleSubmit()
             }}
             className="min-h-control-min w-full sm:w-auto"

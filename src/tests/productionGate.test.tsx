@@ -57,7 +57,7 @@ afterEach(async () => {
 })
 
 describe('Section 9 — Production Readiness Gate', () => {
-  it('Crucial Test 1 — Full Day 1→2 Lifecycle & 6/6 Atomic Unlock', async () => {
+  it('Crucial Test 1 — Full Day 1→2 Lifecycle & 7/10 Atomic Unlock', async () => {
     const user = userEvent.setup()
     const day1 = getDayContent(1)!
 
@@ -184,7 +184,15 @@ describe('Section 9 — Production Readiness Gate', () => {
     }
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
 
-    // Recap: write future note & return to Journey
+    // Passing stays on graded test screen so user can review score and wrong items
+    expect(await screen.findByText('7 of 10. Day passed.')).toBeInTheDocument()
+    expect(screen.getAllByText('Wrong')).toHaveLength(3)
+    await user.click(screen.getByRole('button', { name: 'Go to Recap' }))
+
+    // Recap: check Test score tile, write future note & return to Journey
+    expect(await screen.findByTestId('recap-test-score')).toHaveTextContent(
+      '7 / 10 correct',
+    )
     const noteInput = await screen.findByLabelText('One note to your future self')
     await user.type(noteInput, 'State recommendation in sentence one.')
     noteInput.blur()
