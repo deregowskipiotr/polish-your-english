@@ -99,7 +99,7 @@ describe('Accessibility & keyboard ergonomics', () => {
         onContinueToRecap={vi.fn()}
       />,
     )
-    expect(screen.getAllByRole('radiogroup')).toHaveLength(6)
+    expect(screen.getAllByRole('radiogroup')).toHaveLength(10)
     expect(
       screen.getByRole('list', { name: 'Day 1 test progress' }),
     ).toBeInTheDocument()

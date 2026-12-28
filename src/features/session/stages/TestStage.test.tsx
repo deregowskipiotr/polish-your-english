@@ -19,7 +19,7 @@ function createFixedRng(seed: number): () => number {
 }
 
 describe('TestStage', () => {
-  it('shows instant retry on 5/6 without unlocking Day N+1, then passes on 6/6', async () => {
+  it('shows instant retry on 6/10 without unlocking Day N+1, then passes on 7/10', async () => {
     const user = userEvent.setup()
     const onPassDay = vi.fn().mockResolvedValue(undefined)
     const onContinueToRecap = vi.fn()
@@ -50,10 +50,10 @@ describe('TestStage', () => {
     render(<ControlledTestStage />)
 
     const visibleGroups = screen.getAllByRole('radiogroup')
-    expect(visibleGroups).toHaveLength(6)
+    expect(visibleGroups).toHaveLength(10)
 
-    // Answer 5 correctly, 1 intentionally wrong
-    let wrongUsed = false
+    // Answer 6 correctly, 4 intentionally wrong (fails 7/10 threshold)
+    let wrongCount = 0
     for (const group of visibleGroups) {
       const radios = within(group).getAllByRole('radio')
       const matchingItem = day01.testBank.find((item) =>
@@ -62,8 +62,8 @@ describe('TestStage', () => {
       const correctText = matchingItem.options[matchingItem.correctIndex]
       const wrongText = matchingItem.options.find((opt) => opt !== correctText)!
 
-      if (!wrongUsed) {
-        wrongUsed = true
+      if (wrongCount < 4) {
+        wrongCount += 1
         await user.click(within(group).getByRole('radio', { name: wrongText }))
       } else {
         await user.click(within(group).getByRole('radio', { name: correctText }))
@@ -77,30 +77,38 @@ describe('TestStage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
 
-    expect(screen.getByText('5 of 6. One to go.')).toBeInTheDocument()
+    expect(screen.getByText('6 of 10. One more to pass.')).toBeInTheDocument()
     expect(onPassDay).not.toHaveBeenCalled()
     expect(onContinueToRecap).not.toHaveBeenCalled()
     expect(recordedAttempts).toHaveLength(1)
     expect(recordedAttempts[0][0].passed).toBe(false)
 
-    // Retry and answer all 6 correctly
-    await user.click(screen.getByRole('button', { name: 'Retry 6 questions' }))
+    // Retry and answer 7 correctly, 3 wrong (passes 7/10 threshold)
+    await user.click(screen.getByRole('button', { name: 'Retry 10 questions' }))
     expect(screen.getByText('Attempt 2')).toBeInTheDocument()
 
     const retryGroups = screen.getAllByRole('radiogroup')
+    let retryWrong = 0
     for (const group of retryGroups) {
       const radios = within(group).getAllByRole('radio')
       const matchingItem = day01.testBank.find((item) =>
         radios.some((r) => r.textContent === item.options[item.correctIndex]),
       )!
       const correctText = matchingItem.options[matchingItem.correctIndex]
-      await user.click(within(group).getByRole('radio', { name: correctText }))
+      const wrongText = matchingItem.options.find((opt) => opt !== correctText)!
+      if (retryWrong < 3) {
+        retryWrong += 1
+        await user.click(within(group).getByRole('radio', { name: wrongText }))
+      } else {
+        await user.click(within(group).getByRole('radio', { name: correctText }))
+      }
     }
 
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
 
     expect(onPassDay).toHaveBeenCalledTimes(1)
     expect(onPassDay.mock.calls[0][0]).toHaveLength(2)
+    expect(onPassDay.mock.calls[0][0][1].score).toBe(7)
     expect(onPassDay.mock.calls[0][0][1].passed).toBe(true)
     expect(onContinueToRecap).toHaveBeenCalledTimes(1)
   })

@@ -37,6 +37,7 @@ export {
   type DerivedDayState,
 } from './unlockRules'
 export {
+  PASS_THRESHOLD,
   TEST_SET_SIZE,
   drawTestSet,
   gradeTest,

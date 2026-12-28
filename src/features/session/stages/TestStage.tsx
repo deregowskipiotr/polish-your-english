@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { ArrowRight, BookOpen, Check, RotateCcw, X } from 'lucide-react'
 import {
+  PASS_THRESHOLD,
   TEST_SET_SIZE,
   drawTestSet,
   gradeTest,
@@ -176,10 +177,10 @@ export function TestStage({
 
   const feedbackHeading = result
     ? result.passed
-      ? '6 of 6. Day passed.'
-      : result.score === 5
-        ? '5 of 6. One to go.'
-        : `${result.score} of 6. Review the missed items and retry.`
+      ? `${result.score} of ${result.total}. Day passed.`
+      : result.score === PASS_THRESHOLD - 1
+        ? `${result.score} of ${result.total}. One more to pass.`
+        : `${result.score} of ${result.total}. Reach ${PASS_THRESHOLD} to pass—review the missed items and retry.`
     : null
 
   return (
@@ -189,7 +190,7 @@ export function TestStage({
           <div className="flex items-center gap-2.5">
             <Badge className="tabular">DAY {content.dayId}</Badge>
             <span className="text-xs font-medium tracking-wider uppercase text-muted">
-              Test · 6 of 6 to Unlock Next Day
+              Test · {PASS_THRESHOLD} of {TEST_SET_SIZE} to Unlock Next Day
             </span>
           </div>
           <span className="tabular text-xs font-medium tracking-wider uppercase text-accent">
@@ -385,7 +386,7 @@ export function TestStage({
               onClick={handleRetry}
               className="min-h-control-min w-full sm:w-auto"
             >
-              Retry 6 questions
+              Retry {TEST_SET_SIZE} questions
             </Button>
           </>
         ) : (

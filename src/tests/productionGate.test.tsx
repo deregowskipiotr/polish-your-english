@@ -140,10 +140,10 @@ describe('Section 9 — Production Readiness Gate', () => {
     ).toHaveLength(3)
     await user.click(screen.getByRole('button', { name: 'Take the test' }))
 
-    // Test Attempt 1: score 5/6 -> Day 1 NOT passed, Day 2 stays locked
+    // Test Attempt 1: score 6/10 -> Day 1 NOT passed, Day 2 stays locked
     const groups1 = await screen.findAllByRole('radiogroup')
-    expect(groups1).toHaveLength(6)
-    let missedOne = false
+    expect(groups1).toHaveLength(10)
+    let missedCount = 0
     for (const group of groups1) {
       const radios = within(group).getAllByRole('radio')
       const item = day1.testBank.find((entry) =>
@@ -151,28 +151,34 @@ describe('Section 9 — Production Readiness Gate', () => {
       )!
       const correctText = item.options[item.correctIndex]
       const wrongText = item.options.find((opt) => opt !== correctText)!
+      const pickWrong = missedCount < 4
+      if (pickWrong) missedCount += 1
       await user.click(
         within(group).getByRole('radio', {
-          name: missedOne ? correctText : wrongText,
+          name: pickWrong ? wrongText : correctText,
         }),
       )
-      missedOne = true
     }
     await user.click(screen.getByRole('button', { name: 'Check answers' }))
-    expect(await screen.findByText('5 of 6. One to go.')).toBeInTheDocument()
+    expect(await screen.findByText('6 of 10. One more to pass.')).toBeInTheDocument()
     expect((await getDayProgress(1, testDb))?.status).not.toBe('passed')
 
-    // Test Attempt 2: score 6/6 -> atomic pass -> Recap
-    await user.click(screen.getByRole('button', { name: 'Retry 6 questions' }))
+    // Test Attempt 2: score 7/10 -> atomic pass -> Recap
+    await user.click(screen.getByRole('button', { name: 'Retry 10 questions' }))
     const groups2 = await screen.findAllByRole('radiogroup')
+    let retryMissed = 0
     for (const group of groups2) {
       const radios = within(group).getAllByRole('radio')
       const item = day1.testBank.find((entry) =>
         radios.some((r) => r.textContent === entry.options[entry.correctIndex]),
       )!
+      const correctText = item.options[item.correctIndex]
+      const wrongText = item.options.find((opt) => opt !== correctText)!
+      const pickWrong = retryMissed < 3
+      if (pickWrong) retryMissed += 1
       await user.click(
         within(group).getByRole('radio', {
-          name: item.options[item.correctIndex],
+          name: pickWrong ? wrongText : correctText,
         }),
       )
     }

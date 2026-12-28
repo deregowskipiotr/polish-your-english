@@ -1,6 +1,7 @@
 import type { TestItem } from './schemas'
 
-export const TEST_SET_SIZE = 6
+export const TEST_SET_SIZE = 10
+export const PASS_THRESHOLD = 7
 
 export interface DrawnTestQuestion {
   id: string
@@ -93,7 +94,7 @@ export function gradeTest(
   return {
     score,
     total,
-    passed: total === TEST_SET_SIZE && score === TEST_SET_SIZE,
+    passed: total === TEST_SET_SIZE && score >= PASS_THRESHOLD,
     missedIds,
   }
 }

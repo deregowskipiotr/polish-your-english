@@ -4,7 +4,7 @@ import { cn } from './cn'
 
 export type SegmentStatus = 'passed' | 'missed' | 'pending'
 
-export const TOTAL_PROGRESS_SEGMENTS = 6
+export const TOTAL_PROGRESS_SEGMENTS = 10
 
 export interface ProgressSegmentsProps
   extends Omit<ComponentProps<'div'>, 'children'> {
@@ -33,7 +33,7 @@ export function ProgressSegments({
     <div
       role="list"
       aria-label={label}
-      className={cn('grid w-full grid-cols-6 gap-1.5', className)}
+      className={cn('grid w-full grid-cols-10 gap-1.5', className)}
       {...props}
     >
       {normalizedSegments.map((status, index) => (
